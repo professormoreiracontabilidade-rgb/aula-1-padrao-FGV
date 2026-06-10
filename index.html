@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Curso de Contabilidade Professor Moreira - Mobile</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#071a33;color:#111827}
+body{overflow-x:hidden}
+.app{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#092647 0%,#071a33 100%)}
+.header{background:#0f2f57;color:#fff;padding:14px 14px 10px;border-bottom:4px solid #f6c744;text-align:center;position:sticky;top:0;z-index:5}
+.header h1{font-size:18px;margin:0;font-weight:900;line-height:1.2}
+.header p{font-size:12px;margin:5px 0 0;font-weight:800;color:#f8fafc}
+.start{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(160deg,#eaf3ff,#ffffff)}
+.startBox{width:100%;max-width:430px;background:white;border:3px solid #0f2f57;border-radius:24px;padding:24px 18px;box-shadow:0 16px 35px rgba(0,0,0,.25);text-align:center}
+.logo{width:82px;height:82px;margin:0 auto 12px;border-radius:50%;background:#0f2f57;color:#f6c744;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;border:4px solid #f6c744}
+.startBox h2{font-size:24px;color:#0f2f57;margin:0 0 8px;line-height:1.15}
+.startBox p{font-size:16px;line-height:1.4;margin:8px 0 18px}
+.input{width:100%;font-size:18px;padding:14px 15px;border:2px solid #0f2f57;border-radius:14px;outline:none;margin-bottom:12px}
+.btn{border:0;border-radius:14px;font-size:16px;font-weight:900;padding:14px 16px;cursor:pointer;width:100%}
+.btn.primary{background:#0f2f57;color:#fff}
+.btn.gold{background:#f6c744;color:#0f2f57}
+.btn.light{background:#e5e7eb;color:#0f2f57}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.content{padding:12px;flex:1;display:flex;flex-direction:column;gap:10px}
+.card{background:#ffe4ef;border:3px solid #0f2f57;border-radius:22px;padding:14px;box-shadow:0 12px 26px rgba(0,0,0,.22);flex:1;overflow:auto}
+.status{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.counter{background:#0f2f57;color:#fff;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:900;white-space:nowrap}
+.progress{height:10px;background:#dbeafe;border-radius:999px;overflow:hidden;flex:1;border:1px solid #bfdbfe}
+.bar{height:100%;background:#f6c744;width:0}
+.meta{display:inline-block;background:#0f2f57;color:#fff;font-size:11px;font-weight:900;padding:6px 9px;border-radius:999px;margin-bottom:9px;line-height:1.25}
+.contexto{background:#fff7ed;border:2px dashed #fb923c;padding:10px;border-radius:14px;margin-bottom:10px;font-size:14px;line-height:1.35;color:#111827}
+.enunciado{font-size:17px;line-height:1.38;font-weight:500;margin-bottom:12px;text-align:left;color:#000}
+.alternativas{list-style:none;padding:0;margin:0;font-size:16px;line-height:1.3;font-weight:500;color:#000}
+.alternativas li{background:#fff;border:2px solid #dbeafe;border-left:7px solid #f6c744;margin:8px 0;padding:11px 10px;border-radius:13px;cursor:pointer}
+.alternativas li.selected{background:#dbeafe;border-color:#0f2f57;border-left-color:#0f2f57;font-weight:900}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+.nav .full{grid-column:1/3}
+.smallActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 14px}
+.footer{color:#fff;text-align:center;font-size:11px;font-weight:800;padding:0 10px 10px;opacity:.95}
+.resultBox{background:#fff;border:3px solid #0f2f57;border-radius:22px;padding:18px;box-shadow:0 12px 26px rgba(0,0,0,.22);text-align:center}
+.resultBox h2{color:#0f2f57;font-size:24px;margin:0 0 10px}
+.resultBox p{font-size:17px;line-height:1.45}
+@media(min-width:700px){.content,.nav,.smallActions{max-width:620px;width:100%;margin-left:auto;margin-right:auto}.header h1{font-size:22px}.enunciado{font-size:19px}.alternativas{font-size:18px}}
+@media print{.start,.header,.nav,.smallActions,.footer{display:none!important}.screen{display:block!important}body{background:#fff}.card{box-shadow:none;border:2px solid #000;page-break-after:always;background:#fff}}
+</style>
+</head>
+<body>
+<div id="start" class="start">
+  <div class="startBox">
+    <div class="logo">M</div>
+    <h2>Curso de Contabilidade<br>Professor Moreira</h2>
+    <p><strong>Questões de Contabilidade</strong><br>Digite seu nome e envie para o WhatsApp do professor para iniciar.</p>
+    <input id="studentName" class="input" placeholder="Digite seu nome" autocomplete="name">
+    <button class="btn primary" onclick="startApp()">Enviar nome pelo WhatsApp e iniciar</button>
+  </div>
+</div>
+
+<div id="app" class="app screen">
+  <div class="header">
+    <h1>Curso de Contabilidade Professor Moreira</h1>
+    <p>WhatsApp: (61) 98532-3574</p>
+  </div>
+  <main class="content">
+    <div class="status"><div id="counter" class="counter">1 / 30</div><div class="progress"><div id="bar" class="bar"></div></div></div>
+    <section id="card" class="card"></section>
+  </main>
+  <div class="nav">
+    <button class="btn light" onclick="prevQuestion()">◀ Voltar</button>
+    <button class="btn primary" onclick="nextQuestion()">Avançar ▶</button>
+    <button class="btn gold full" onclick="finishApp()">Enviar conclusão pelo WhatsApp</button>
+  </div>
+  <div class="smallActions">
+    <button class="btn light" onclick="restartApp()">Reiniciar</button>
+    <button class="btn light" onclick="window.print()">Imprimir</button>
+  </div>
+  <div class="footer">Material de uso individual • Professor Moreira</div>
+</div>
+
+<div id="finish" class="start screen">
+  <div class="resultBox">
+    <h2>Atividade concluída!</h2>
+    <p id="finishText"></p>
+    <button class="btn gold" onclick="sendFinishWhatsapp()">Enviar conclusão pelo WhatsApp</button><br><br>
+    <button class="btn light" onclick="restartApp()">Reiniciar atividade</button>
+  </div>
+</div>
+<script>
+const questions = ["<div class=\"meta\">FGV/ASSISTENTE EM ADMINISTRAÇÃO TCE PI 2021</div><div class=\"enunciado\"><strong>01.</strong> Os registros de operações realizadas em uma empresa têm o objetivo de gerar informações úteis para a gestão organizacional. Embora seja fornecida uma diversidade de informações nos relatórios contábeis, o objeto da contabilidade é o:</div><ol class=\"alternativas\"><li>a) controle de receitas e despesas;</li><li>b) fluxo de caixa das entidades;</li><li>c) lucro das entidades;</li><li>d) patrimônio das entidades;</li><li>e) valor de mercado das entidades.</li></ol>", "<div class=\"meta\">FGV/TÉCNICO EM CONTABILIDADE ALBA 2014</div><div class=\"enunciado\"><strong>02.</strong> Assinale a opção que indica o objeto da Contabilidade.</div><ol class=\"alternativas\"><li>a) Os ativos.</li><li>b) As receitas.</li><li>c) O patrimônio.</li><li>d) As demonstrações contábeis.</li><li>e) O balanço patrimonial.</li></ol>", "<div class=\"meta\">FCC/ANALISTA JUDICIÁRIO TRT 21ª REGIÃO 2003</div><div class=\"enunciado\"><strong>03.</strong> O objeto da Contabilidade é</div><ol class=\"alternativas\"><li>(A) a conta.</li><li>(B) o lançamento (registro).</li><li>(C) o balanço patrimonial.</li><li>(D) a demonstração do resultado do exercício.</li><li>(E) o patrimônio</li></ol>", "<div class=\"meta\">FCC/ANALISTA JUDICIÁRIO TRT 21ª REGIÃO 2003</div><div class=\"enunciado\"><strong>04.</strong> O patrimônio, em Contabilidade, é definido como um conjunto de</div><ol class=\"alternativas\"><li>(A) direitos.</li><li>(B) bens, direitos e obrigações.</li><li>(C) direitos e obrigações.</li><li>(D) bens, direitos, obrigações e patrimônio líquido.</li><li>(E) recursos.</li></ol>", "<div class=\"meta\">FGV/TÉCNICO EM CONTABILIDADE FUNSAUDE 2021</div><div class=\"enunciado\"><strong>05.</strong> O campo de atuação da Contabilidade é muito amplo e abrange diferentes segmentos. Com relação às finalidades de cada segmento, assinale a afirmativa correta.</div><ol class=\"alternativas\"><li>a) A Contabilidade de Custos é utilizada exclusivamente pela Contabilidade Gerencial.</li><li>b) A Contabilidade Gerencial abrange as informações a serem fornecidas aos tomadores de decisão, isto é, às pessoas internas à organização.</li><li>c) A Contabilidade Fiscal tem como objetivo orientar investidores e credores na decisão de onde alocar seus recursos.</li><li>d) A Contabilidade Financeira é utilizada internamente para decisões sobre a produção de novos produtos.</li><li>e) A Contabilidade Pública objetiva fornecer informação ao Governo, principalmente à Secretaria da Receita Federal do Brasil.</li></ol>", "<div class=\"meta\">FGV/ANALISTA DE CONTROLE INTERNO PREFEITURA DE RECIFE 2014</div><div class=\"enunciado\"><strong>06.</strong> As opções a seguir apresentam objetivos da Contabilidade, à exceção de uma. Assinale-a.</div><ol class=\"alternativas\"><li>a) A medição dos recursos que determinada entidade possui.</li><li>b) A evidenciação dos direitos e interesses de uma entidade.</li><li>c) A medição das variações ocorridas nos recursos, direitos e interesses.</li><li>d) A administração dos recursos escassos, buscando compatibilizá-la com as necessidades da sociedade.</li><li>e) O fornecimento de um conjunto básico de informações a diferentes usuários.</li></ol>", "<div class=\"meta\">FGV/TÉCNICO EM CONTABILIDADE - ASSISTENTE DA ASSEMBLEIA LEGISLATIVA RO 2018</div><div class=\"enunciado\"><strong>07.</strong> Em relação ao campo de aplicação da contabilidade, assinale a afirmativa correta.</div><ol class=\"alternativas\"><li>a) A contabilidade financeira tem como função gerar informações que permitam o planejamento das ações no ambiente operacional.</li><li>b) A contabilidade financeira inclui fatores como considerações políticas e ambientais.</li><li>c) A contabilidade gerencial abrange as informações a serem fornecidas aos gestores da entidade.</li><li>d) A contabilidade tributária fornece informações que relatam a essência econômica das transações.</li><li>e) A contabilidade tributária busca orientar investidores e credores ao decidirem onde alocar seus recursos.</li></ol>", "<div class=\"meta\">FGV/CONTADOR ASSEMBLEIA LEGISLATIVA DO MARANHÃO 2013</div><div class=\"enunciado\"><strong>08.</strong> Com relação aos conceitos básicos da Contabilidade Geral, relacione os tópicos a seguir.<br><br>1. Objeto de estudo<br>2. Campo de aplicação<br>3. Finalidade econômica<br>4. Usuário Externo<br>5. Técnica Contábil<br><br>( ) Escrituração<br>( ) Fornecedor<br>( ) Entidade<br>( ) Resultado<br>( ) Patrimônio<br><br>Assinale a alternativa que apresenta a sequência correta, de cima para baixo.</div><ol class=\"alternativas\"><li>a) 1 – 3 – 2 – 4 – 5</li><li>b) 3 – 4 – 1 – 5 – 2</li><li>c) 2 – 1 – 4 – 5 – 3</li><li>d) 5 – 4 – 2 – 3 – 1</li><li>e) 1 – 2 – 4 – 3 – 5</li></ol>", "<div class=\"meta\">FGV/AUDITOR DE CONTROLE EXTERNO TCE RR 2025</div><div class=\"enunciado\"><strong>09.</strong> De acordo com a equação fundamental do patrimônio, um aumento em uma conta do ativo pode ter como contrapartida uma diminuição</div><ol class=\"alternativas\"><li>(A) no ativo, apenas.</li><li>(B) no patrimônio líquido, apenas.</li><li>(C) no ativo e no passivo.</li><li>(D) no ativo e no patrimônio líquido.</li><li>(E) no passivo e no patrimônio líquido.</li></ol>", "<div class=\"meta\">FGV/TÉCNICO EM CONTABILIDADE FUNSAUDE 2021</div><div class=\"enunciado\"><strong>10.</strong> Uma entidade apresenta passivo a descoberto. Em relação à equação fundamental nesta entidade, assinale a opção correta.</div><ol class=\"alternativas\"><li>(A) Passivo = Patrimônio Líquido – Ativo.</li><li>(B) Passivo = Ativo + Patrimônio Líquido.</li><li>(C) Patrimônio Líquido = Ativo + Passivo.</li><li>(D) Ativo = Patrimônio Líquido – Passivo.</li><li>(E) Ativo + Passivo + Patrimônio Líquido = 0.</li></ol>", "<div class=\"contexto\">(FGV/ASSISTENTE DE ADMINISTRAÇÃO TCE PI 2021)<br><br>Texto 1<br>A empresa Alfa foi constituída em 02/01/2020 por dois sócios, Sr. X e Sr. Y. O capital social da empresa foi subscrito no valor de R$ 100.000,00. O capital foi constituído de quotas igualmente divididas entre os dois sócios. O Sr. X integralizou a sua parte em dinheiro no ato de constituição da empresa, que foi depositada no banco em que a empresa abriu uma conta. Já o Sr. Y integralizou a parte dele com um veículo no valor de R$ 30.000,00 e o restante ficou para ser integralizado em espécie em 90 dias.</div><div class=\"meta\">FGV/ASSISTENTE DE ADMINISTRAÇÃO TCE PI 2021</div><div class=\"enunciado\"><strong>11.</strong> De acordo com o texto 1, no momento da constituição da empresa, o patrimônio líquido tem o valor de:</div><ol class=\"alternativas\"><li>(A) R$ 100.000,00;</li><li>(B) R$ 80.000,00;</li><li>(C) R$ 50.000,00;</li><li>(D) R$ 30.000,00;</li><li>(E) R$ 20.000,00.</li></ol>", "<div class=\"meta\">FGV/ASSISTENTE DE ADMINISTRAÇÃO TCE PI 2021</div><div class=\"enunciado\"><strong>12.</strong> Ao elaborar um plano de contas para uma entidade é necessário considerar as características das operações próprias da entidade e também alguns conceitos básicos de contabilidade.<br><br>No que tange à natureza do saldo, por exemplo, as contas podem ser credoras ou devedoras.<br><br>Um exemplo de conta que tem saldo de natureza devedora é:</div><ol class=\"alternativas\"><li>(A) capital social;</li><li>(B) estoques;</li><li>(C) empréstimos;</li><li>(D) impostos a pagar;</li><li>(E) receita de vendas.</li></ol>", "<div class=\"meta\">FGV/ASSISTENTE DE ADMINISTRAÇÃO TCE PI 2021</div><div class=\"enunciado\"><strong>13.</strong> Na apresentação do Balanço Patrimonial, as contas que compõem o grupo do Ativo representam:</div><ol class=\"alternativas\"><li>(A) aplicações de recursos e devem ter saldo total igual ao Passivo mais Patrimônio Líquido;</li><li>(B) aplicações de recursos e a riqueza líquida da entidade;</li><li>(C) aplicações de recursos financiadas por capital de terceiros;</li><li>(D) origens de recursos e devem ter saldo total igual ao Passivo;</li><li>(E) origens de recursos para uso nas atividades operacionais.</li></ol>", "<div class=\"meta\">FGV/AGENTE PC RN 2021</div><div class=\"enunciado\"><strong>14.</strong> A referência à riqueza líquida de uma entidade pode ser associada:</div><ol class=\"alternativas\"><li>(A) à sua capacidade de liquidez imediata;</li><li>(B) ao montante de ativos realizáveis no exercício financeiro;</li><li>(C) aos valores liquidados com capital próprio;</li><li>(D) ao montante dos ativos deduzido dos passivos;</li><li>(E) ao capital social liquidado pelos proprietários.</li></ol>", "<div class=\"meta\">FGV/AGENTE PC RN 2021</div><div class=\"enunciado\"><strong>15.</strong> A elaboração de um plano de contas para uma entidade requer a definição de elementos considerados essenciais para a definição da conta, tais como nome, função, funcionamento e natureza. Quanto à natureza, um exemplo de conta devedora é:</div><ol class=\"alternativas\"><li>(A) fornecedores;</li><li>(B) estoque;</li><li>(C) capital social;</li><li>(D) impostos a pagar;</li><li>(E) financiamentos.</li></ol>", "<div class=\"contexto\">(FGV/AGENTE PC RN 2021)<br><br>Texto 1<br>Em 01/07/2020, a Cia. Alfa contratou um seguro para a sua frota de veículos, com cobertura de um ano a partir da contratação, no valor de R$ 90.000,00, que foram pagos à vista na assinatura do contrato.</div><div class=\"meta\">FGV/AGENTE PC RN 2021</div><div class=\"enunciado\"><strong>16.</strong> No registro dessa transação (texto 1), o lançamento a débito será em uma conta de:</div><ol class=\"alternativas\"><li>(A) ajustes patrimoniais;</li><li>(B) ativo;</li><li>(C) despesa;</li><li>(D) passivo;</li><li>(E) perda.</li></ol>", "<div class=\"meta\">FGV/AGENTE PC RN 2021</div><div class=\"enunciado\"><strong>17.</strong> Ao final do exercício de 2020 (texto 1), a despesa com seguros da frota de veículos apresentada na demonstração do resultado do exercício da Cia. Alfa deverá totalizar:</div><ol class=\"alternativas\"><li>(A) R$ 90.000,00;</li><li>(B) R$ 45.000,00;</li><li>(C) R$ 37.500,00;</li><li>(D) R$ 7.500,00;</li><li>(E) R$ 0,00.</li></ol>", "<div class=\"meta\">FGV/ANALISTA ECONÔMICO BANESTES 2018</div><div class=\"enunciado\"><strong>18.</strong> Ao analisar diversos Balanços Patrimoniais de empresas, um analista percebe que tanto o lado esquerdo como o lado direito desse tipo de relatório contábil sempre apresentam o mesmo total em unidades monetárias.<br><br>Uma maneira de entender essa constatação é que tanto as aplicações como as origens de recursos da empresa são sempre retratadas, respectivamente, como:</div><ol class=\"alternativas\"><li>(A) “Ativo” e “Passivo + Patrimônio Líquido”;</li><li>(B) “Passivo + Patrimônio Líquido” e “Ativo”;</li><li>(C) “Patrimônio Líquido” e “Ativo”;</li><li>(D) “Patrimônio Líquido” e “Passivo”;</li><li>(E) “Passivo” e “Patrimônio Líquido”.</li></ol>", "<div class=\"meta\">FGV/TÉCNICO EM CONTABILIDADE ASSEMBLEIA LEGISLATIVA DE RO 2018</div><div class=\"enunciado\"><strong>19.</strong> Em 02/07/2018, uma empresa de turismo vendeu um pacote para uma família passar as férias de janeiro de 2019, em Orlando.<br><br>O valor foi pago integralmente em julho.<br><br>Assinale a opção que indica o lançamento correto da transação, na data da venda.</div><ol class=\"alternativas\"><li>(A) D - Caixa<br>C - Receita</li><li>(B) D - Custos dos serviços prestados<br>C - Receita</li><li>(C) D - Caixa<br>C - Receita antecipada</li><li>(D) D - Custos dos serviços prestados<br>C - Receita antecipada</li><li>(E) D - Caixa<br>C - Resultado de Exercícios Futuros</li></ol>", "<div class=\"meta\">FGV/TÉCNICO EM CONTABILIDADE COMPESA 2018</div><div class=\"enunciado\"><strong>20.</strong> Em relação ao patrimônio líquido de uma entidade, o valor que deve compor o saldo da conta de Capital Social é o capital</div><ol class=\"alternativas\"><li>(A) subscrito.</li><li>(B) líquido.</li><li>(C) realizado.</li><li>(D) acumulado.</li><li>(E) autorizado.</li></ol>", "<div class=\"meta\">FGV/AUDITOR DO MP AL 2018</div><div class=\"enunciado\"><strong>21.</strong> Uma sociedade empresária possuía, em 31/12/2016, capital social no valor de R$ 100.000.<br><br>Em 2017 os sócios resolveram aumentar o capital social da empresa, do seguinte modo:<br><br>▪ Caixa: R$ 20.000;<br>▪ Imóvel: R$ 50.000, sendo que o valor justo na data era de R$ 80.000;<br>▪ Veículos: R$40.000, sendo que o valor justo da data era de R$ 30.000.<br><br>Assinale a opção que indica o valor do capital social da sociedade empresária, em 31/12/2017.</div><ol class=\"alternativas\"><li>(A) R$ 130.000,00.</li><li>(B) R$ 200.000,00.</li><li>(C) R$ 210.000,00.</li><li>(D) R$ 230.000,00.</li><li>(E) R$ 240.000,00.</li></ol>", "<div class=\"meta\">FGV/AUDITOR DO MP AL 2018</div><div class=\"enunciado\"><strong>22.</strong> No Balanço Patrimonial de uma entidade, as aplicações de recursos representam</div><ol class=\"alternativas\"><li>(A) o ativo.</li><li>(B) o passivo.</li><li>(C) o patrimônio líquido.</li><li>(D) o ativo e o patrimônio líquido.</li><li>(E) o passivo e o patrimônio líquido.</li></ol>", "<div class=\"meta\">FGV/ANALISTA SEPOG RO 2017</div><div class=\"enunciado\"><strong>23.</strong> Em 01/01/2016, Manuel e Joaquim resolvem formar uma sociedade empresária.<br><br>Na ocasião, o contrato social estabelecia que cada sócio contribuiria com R$ 50.000 para a formação do capital social da entidade.<br><br>Naquela data, entretanto, cada sócio contribuiu efetivamente com R$ 40.000, sendo que Manuel integralizou sua parcela mediante a entrega de um imóvel para ser utilizado pela sociedade empresária e Joaquim, mediante a entrega do montante em dinheiro.<br><br>Assinale a opção que indica os lançamentos contábeis gerados.</div><ol class=\"alternativas\"><li>a) D- Ativo Circulante: R$ 50.000; D- Ativo Imobilizado: R$ 50.000; C- Capital Social: R$ 100.000.</li><li>b) D- Ativo Circulante: R$ 40.000; D- Ativo Imobilizado: R$ 40.000; C- Capital Social: R$ 80.000.</li><li>c) D- Ativo Circulante: R$ 40.000; D- Ativo Imobilizado: R$ 40.000; D- Capital Social a Integralizar: R$ 20.000; C- Capital Social Subscrito: R$ R$ 100.000.</li><li>d) D- Ativo Circulante: R$ 50.000; D- Ativo Imobilizado: R$ 50.000; C- Capital Social a Integralizar: R$ 20.000; C- Capital Social: R$ 80.000.</li><li>e) D- Ativo Circulante: R$ 50.000; D- Investimentos: R$ 50.000; C-Capital Social a Integralizar: R$ 20.000; C- Capital Social: R$ 80.000.</li></ol>", "<div class=\"meta\">FGV/OFICIAL DE CHANCELARIA MRE 2016</div><div class=\"enunciado\"><strong>24.</strong> Um dos objetivos da Contabilidade é o controle patrimonial, que se dá a partir do registro adequado dos fatos que alteram os seus elementos. No controle do patrimônio, a riqueza líquida de uma entidade ao final de um período pode ser obtida pelo confronto de:</div><ol class=\"alternativas\"><li>(A) ativos, receitas e provisões;</li><li>(B) ativos e passivos financeiros;</li><li>(C) bens, direitos e obrigações;</li><li>(D) receitas e despesas;</li><li>(E) obrigações exigíveis e não exigíveis.</li></ol>", "<div class=\"meta\">FGV/TÉCNICO EM CONTABILIDADE CONDER 2013</div><div class=\"enunciado\"><strong>25.</strong> São contas patrimoniais de natureza de saldo devedora</div><ol class=\"alternativas\"><li>(A) juros ativos, adiantamento de clientes, intangível.</li><li>(B) salários, seguros a vencer, despesas antecipadas.</li><li>(C) fornecedores, adiantamento de salários, empréstimos contraídos.</li><li>(D) impostos a recuperar, custo de vendas, aplicações financeiras.</li><li>(E) adiantamento a fornecedores, empréstimos a coligadas, investimentos.</li></ol>", "<div class=\"meta\">FGV/CONTADOR SUDENE 2013</div><div class=\"enunciado\"><strong>26.</strong> Observe as contas:<br><br>Fornecedores; Impostos a Recuperar; Reserva de Lucro; Adiantamento de Salários; Estoque; Custo de Vendas e Receita do período.<br><br>Assinale a alternativa que indica a equação contábil que representa o método das partidas dobradas em relação as contas listadas acima.</div><ol class=\"alternativas\"><li>a) Impostos a Recuperar + Estoque + Custo de Vendas = Adiantamento de Salários + Fornecedores + Reserva de Lucro + Receita do período.</li><li>b) Impostos a Recuperar + Adiantamento de Salários + Estoque + Custo de Vendas = Fornecedores + Reserva de Lucro + Receita do período.</li><li>c) Fornecedores (–) Impostos a Recuperar (–) Reserva de Lucro + Adiantamento de Salários + Estoque (–) Custo de Vendas + Receita do período = zero.</li><li>d) Adiantamento de Salários (–) Impostos a Recuperar (–) Reserva de Lucro + Fornecedores (–) Estoque + Custo de Vendas + Receita do período = zero.</li><li>e) Receita do período (–) Custo de Vendas + Adiantamento de Salários (–) Impostos a Recuperar (–) Reserva de Lucro + Fornecedores (–) Estoque = zero.</li></ol>", "<div class=\"meta\">FGV/CONTADOR SUDENE 2013</div><div class=\"enunciado\"><strong>27.</strong> A escrituração do fato de pagamento em dinheiro de duplicatas no valor de $50 antes do vencimento com desconto financeiro de $2 é realizada da seguinte forma:</div><ol class=\"alternativas\"><li>(A) D = Duplicatas a Pagar $50; C = Caixa $48; C = Desconto Obtido $2.</li><li>(B) D = Duplicatas a Vencer $50; C = Caixa $48; C = Desconto Obtido $2.</li><li>(C) D = Duplicatas a Pagar $50; D = Desconto Obtido $2; C = Caixa $48.</li><li>(D) D = Desconto Obtido $ 2; D = Duplicatas a Vencer $48; C = Caixa $50.</li><li>(E) D = Duplicatas a Vencer $50; C = Banco Conta Movimento $48; C = Desconto Obtido $2.</li></ol>", "<div class=\"meta\">FGV/CONTADOR ASSEMBLEIA LEGISLATIVA MA 2013</div><div class=\"enunciado\"><strong>28.</strong> Quanto às situações patrimoniais existentes, assinale a afirmativa correta.</div><ol class=\"alternativas\"><li>a) Um fato permutativo com contas patrimoniais de Ativo e Passivo resultará numa variação positiva ou negativa na situação líquida inicial</li><li>b) A equação fundamental da contabilidade de uma situação patrimonial favorável será composta por Patrimônio Líquido igual a Ativo mais Passivo</li><li>c) O resultado do exercício, quando a despesa for maior que a receita, provocará um patrimônio líquido negativo mesmo quando o patrimônio liquido apresentar saldo inicial positivo</li><li>d) Uma situação líquida de passivo a descoberto é quando o saldo do Patrimônio Líquido está negativo e o Ativo positivo</li><li>e) Uma situação patrimonial inconcebível é quando o Passivo é maior que o Ativo, desde que o Ativo esteja positivo</li></ol>", "<div class=\"meta\">FGV/CONTADOR INEA 2013</div><div class=\"enunciado\"><strong>29.</strong> Assinale a alternativa que indica a forma como uma empresa escritura o fato “débito na conta bancária de uma pessoa jurídica em razão do pagamento de empréstimos bancários acrescidos de juros da competência mensal não provisionados anteriormente”.</div><ol class=\"alternativas\"><li>(A) D = Empréstimos Bancários; D = Juros Passivos; C = Banco conta movimento.</li><li>(B) D = Empréstimos Bancários; D = Juros a Pagar; C = Banco conta movimento.</li><li>(C) D = Banco conta movimento; C = Empréstimos Bancários; C = Juros Passivos.</li><li>(D) D = Banco conta movimento; C = Empréstimos Bancários; C = Juros a Pagar.</li><li>(E) D = Banco conta movimento; C = Empréstimos Bancários; C = Juros a Vencer</li></ol>", "<div class=\"meta\">FGV/CONTADOR INEA 2013</div><div class=\"enunciado\"><strong>30.</strong> A teoria da contabilidade que divide as contas em patrimoniais e de resultado, é denominada</div><ol class=\"alternativas\"><li>(A) reditualista</li><li>(B) personalista.</li><li>(C) aziendalista.</li><li>(D) materialista.</li><li>(E) patrimonialista.</li></ol>"];
+const total = questions.length;
+let current = Number(localStorage.getItem('pm_mobile_current') || 0);
+let answers = JSON.parse(localStorage.getItem('pm_mobile_answers') || '{}');
+let student = localStorage.getItem('pm_mobile_student') || '';
+
+function cleanQuestion(html){ return html; }
+function show(el){document.querySelectorAll('.screen,.start').forEach(x=>x.style.display='none');el.style.display='flex';}
+function startApp(){
+  const name = document.getElementById('studentName').value.trim();
+  if(!name){alert('Digite seu nome para iniciar.');return;}
+  student=name;
+  localStorage.setItem('pm_mobile_student',student);
+  localStorage.setItem('pm_mobile_nome_enviado','sim');
+  const msg=`Olá, Professor Moreira! Meu nome é ${student}. Estou iniciando a atividade mobile de Contabilidade com ${total} questões.`;
+  window.open('https://wa.me/5561985323574?text='+encodeURIComponent(msg),'_blank');
+  show(document.getElementById('app'));
+  render();
+}
+function restore(){
+  if(student){document.getElementById('studentName').value=student;}
+  const nomeEnviado = localStorage.getItem('pm_mobile_nome_enviado') === 'sim';
+  if(student && nomeEnviado){show(document.getElementById('app')); render();}
+}
+function render(){
+  const card=document.getElementById('card');
+  card.innerHTML=cleanQuestion(questions[current]);
+  document.getElementById('counter').textContent=(current+1)+' / '+total;
+  document.getElementById('bar').style.width=((current+1)/total*100)+'%';
+  localStorage.setItem('pm_mobile_current',current);
+  const lis=card.querySelectorAll('.alternativas li');
+  lis.forEach((li,idx)=>{
+    if(answers[current]===idx) li.classList.add('selected');
+    li.addEventListener('click',()=>{
+      answers[current]=idx;
+      localStorage.setItem('pm_mobile_answers',JSON.stringify(answers));
+      lis.forEach(x=>x.classList.remove('selected'));
+      li.classList.add('selected');
+    });
+  });
+  card.scrollTop=0;
+}
+function nextQuestion(){ if(current<total-1){current++;render();} else finishApp(); }
+function prevQuestion(){ if(current>0){current--;render();} }
+function restartApp(){
+  if(confirm('Deseja reiniciar a atividade?')){
+    current=0; answers={};
+    localStorage.removeItem('pm_mobile_current');
+    localStorage.removeItem('pm_mobile_answers');
+    show(document.getElementById('app')); render();
+  }
+}
+function finishApp(){
+  const done=Object.keys(answers).length;
+  document.getElementById('finishText').innerHTML=`Aluno: <strong>${student||'Aluno'}</strong><br>Questões respondidas: <strong>${done} de ${total}</strong>.`;
+  show(document.getElementById('finish'));
+}
+function sendFinishWhatsapp(){
+  const done=Object.keys(answers).length;
+  let resumo=[];
+  for(let i=0;i<total;i++){resumo.push(`${i+1}:${answers[i]!==undefined?String.fromCharCode(65+answers[i]):'-'}`);}
+  const msg=`Olá, Professor Moreira! Eu, ${student||'Aluno'}, concluí a atividade mobile. Respondi ${done} de ${total} questões. Marcações: ${resumo.join(' | ')}`;
+  window.open('https://wa.me/5561985323574?text='+encodeURIComponent(msg),'_blank');
+}
+restore();
+</script>
+</body>
+</html>
